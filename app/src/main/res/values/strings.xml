@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">EyeBreak TV</string>
-    <string name="accessibility_description">EyeBreak TV watches the foreground app so Kids Mode can enforce eye breaks and keep Settings behind a parent PIN.</string>
-    <string name="monitor_channel">EyeBreak monitoring</string>
+    <string name="app_name">KidsScreenBreak</string>
+    <string name="accessibility_description">KidsScreenBreak watches the foreground app so Kids Mode can enforce eye breaks and keep Settings behind a parent PIN.</string>
+    <string name="monitor_channel">KidsScreenBreak monitoring</string>
     <string name="monitor_running">Kids Mode watch timer is running</string>
     <string name="status_kids">Kids Mode ON</string>
     <string name="status_parent">Parent Mode ON</string>

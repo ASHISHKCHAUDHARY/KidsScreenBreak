@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "EyeBreakTV"
+rootProject.name = "KidsScreenBreak"
 include(":app")

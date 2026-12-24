@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.ashish.eyebreaktv"
+    namespace = "com.ashish.kidsscreenbreak"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.ashish.eyebreaktv"
+        applicationId = "com.ashish.kidsscreenbreak"
         minSdk = 21
         targetSdk = 33
         versionCode = 11

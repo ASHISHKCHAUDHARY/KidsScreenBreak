@@ -1,6 +1,6 @@
-# EyeBreak TV
+# KidsScreenBreak
 
-EyeBreak TV is a screen-break timer for Android TV. It runs on the TV itself. After a child has watched for the set time, the TV locks for a break. No phone approval is needed for that lock.
+KidsScreenBreak is a screen-break timer for Android TV. It runs on the TV itself. After a child has watched for the set time, the TV locks for a break. No phone approval is needed for that lock.
 
 This project is free and open source. There are no ads.
 
@@ -20,7 +20,7 @@ Works on Android TV, Google TV, and similar boxes. It does not run on LG webOS o
 ## Download
 
 1. Open the **Releases** page of this repository.
-2. Download `eyebreak-tv.apk`.
+2. Download `kidsscreenbreak.apk`.
 3. Sideload it onto the TV.
 
 Sideload steps and permission commands: [INSTALL_ADB.md](INSTALL_ADB.md)
@@ -29,7 +29,7 @@ Default parent PIN: `1234`. Change it in Settings after install.
 
 ## First setup on the TV
 
-1. Install and open EyeBreak TV.
+1. Install and open KidsScreenBreak.
 2. Allow Overlay, Accessibility, and Usage Access.
 3. Open Settings with the PIN and set watch time, break time, and active hours.
 4. Change the PIN.
