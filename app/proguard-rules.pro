@@ -1,0 +1,3 @@
+-keep class com.ashish.eyebreaktv.** { *; }
+-keepclassmembers class * extends android.app.admin.DeviceAdminReceiver { *; }
+-keepclassmembers class * extends android.accessibilityservice.AccessibilityService { *; }

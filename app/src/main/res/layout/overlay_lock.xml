@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F20F172A"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="40dp">
+
+    <TextView
+        android:id="@+id/lockHeading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/lock_heading"
+        android:textColor="@color/text"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/lockSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/lock_subtitle"
+        android:textColor="@color/muted"
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/lockCountdown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:textColor="@color/text"
+        android:textSize="84sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/lockUnlockAt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/pill_unlock"
+        android:textColor="@color/accent"
+        android:textSize="22sp" />
+
+    <Button
+        android:id="@+id/btnMessageParents"
+        style="@style/TvButton"
+        android:layout_marginTop="28dp"
+        android:layout_width="wrap_content"
+        android:minWidth="340dp"
+        android:text="@string/tile_message_parents" />
+
+    <Button
+        android:id="@+id/btnParentOverride"
+        style="@style/TvButton"
+        android:layout_marginTop="12dp"
+        android:layout_width="wrap_content"
+        android:minWidth="340dp"
+        android:text="@string/lock_override" />
+</LinearLayout>

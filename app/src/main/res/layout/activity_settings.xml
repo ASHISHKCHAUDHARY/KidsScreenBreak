@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical"
+    android:padding="28dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_title"
+        android:textColor="@color/accent"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/settingsHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="8dp"
+        android:textColor="@color/muted"
+        android:textSize="14sp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:focusable="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical">
+
+            <Button android:id="@+id/rowLimit" style="@style/TvButton" />
+            <Button android:id="@+id/rowBreak" style="@style/TvButton" />
+            <Button android:id="@+id/rowStart" style="@style/TvButton" />
+            <Button android:id="@+id/rowEnd" style="@style/TvButton" />
+            <Button android:id="@+id/rowLockSettings" style="@style/TvButton" />
+            <Button android:id="@+id/rowLockPlay" style="@style/TvButton" />
+            <Button android:id="@+id/rowChangePin" style="@style/TvButton" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:layout_weight="1.15"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ntfy_section"
+                android:textColor="@color/accent"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button android:id="@+id/rowNtfyEnabled" style="@style/TvButton" />
+            <Button android:id="@+id/rowNtfyTopic" style="@style/TvButton" />
+            <Button
+                android:id="@+id/rowNtfyGenerate"
+                style="@style/TvButton"
+                android:text="@string/ntfy_generate" />
+            <Button
+                android:id="@+id/rowNtfyTest"
+                style="@style/TvButton"
+                android:text="@string/ntfy_test" />
+            <Button android:id="@+id/rowNtfyBreakStart" style="@style/TvButton" />
+            <Button android:id="@+id/rowNtfyBreakEnd" style="@style/TvButton" />
+            <Button android:id="@+id/rowNtfyOverride" style="@style/TvButton" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/perm_header"
+                android:textColor="@color/accent"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/permOverlay"
+                style="@style/PermRow"
+                android:layout_width="match_parent"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/permA11y"
+                style="@style/PermRow"
+                android:layout_width="match_parent"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/permUsage"
+                style="@style/PermRow"
+                android:layout_width="match_parent"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/permAdmin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/perm_row"
+                android:padding="10dp"
+                android:textColor="@color/muted"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/rowTestWarning"
+                style="@style/TvButton"
+                android:text="@string/set_test_warning" />
+            <Button
+                android:id="@+id/rowTestLock"
+                style="@style/TvButton"
+                android:text="@string/set_test_lock" />
+            <Button
+                android:id="@+id/rowSave"
+                style="@style/TvButton"
+                android:text="@string/set_save" />
+        </LinearLayout>
+    </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F20F172A"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="28dp">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/card_bg"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/pinTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/pin_parent"
+            android:textColor="@color/text"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/pinDots"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:letterSpacing="0.3"
+            android:text="○○○○"
+            android:textColor="@color/focus"
+            android:textSize="34sp" />
+
+        <TextView
+            android:id="@+id/pinMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:minHeight="24dp"
+            android:textColor="@color/danger"
+            android:textSize="16sp" />
+
+        <GridLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:columnCount="3"
+            android:rowCount="4">
+
+            <Button android:id="@+id/key1" style="@style/PinKey" android:text="1" />
+            <Button android:id="@+id/key2" style="@style/PinKey" android:text="2" />
+            <Button android:id="@+id/key3" style="@style/PinKey" android:text="3" />
+            <Button android:id="@+id/key4" style="@style/PinKey" android:text="4" />
+            <Button android:id="@+id/key5" style="@style/PinKey" android:text="5" />
+            <Button android:id="@+id/key6" style="@style/PinKey" android:text="6" />
+            <Button android:id="@+id/key7" style="@style/PinKey" android:text="7" />
+            <Button android:id="@+id/key8" style="@style/PinKey" android:text="8" />
+            <Button android:id="@+id/key9" style="@style/PinKey" android:text="9" />
+            <Button android:id="@+id/keyClear" style="@style/PinKey" android:text="@string/key_clear" />
+            <Button android:id="@+id/key0" style="@style/PinKey" android:text="0" />
+            <Button android:id="@+id/keyOk" style="@style/PinKey" android:text="@string/key_ok" />
+        </GridLayout>
+
+        <Button
+            android:id="@+id/keyCancel"
+            style="@style/TvButton"
+            android:layout_marginTop="10dp"
+            android:layout_width="wrap_content"
+            android:minWidth="220dp"
+            android:text="@string/key_cancel" />
+    </LinearLayout>
+</LinearLayout>

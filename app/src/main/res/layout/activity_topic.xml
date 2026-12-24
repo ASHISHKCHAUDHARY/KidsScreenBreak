@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="28dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/ntfy_edit_topic"
+        android:textColor="@color/text"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/topicValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textColor="@color/focus"
+        android:textSize="22sp" />
+
+    <GridLayout
+        android:id="@+id/topicKeys"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:columnCount="10" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/topicBackspace"
+            style="@style/TvButton"
+            android:layout_width="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:minWidth="140dp"
+            android:text="@string/key_clear" />
+
+        <Button
+            android:id="@+id/topicSave"
+            style="@style/TvButton"
+            android:layout_width="wrap_content"
+            android:minWidth="140dp"
+            android:text="@string/key_ok" />
+    </LinearLayout>
+</LinearLayout>
