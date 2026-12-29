@@ -11,7 +11,6 @@ object KidMessages {
     const val SENT = "Sent to Parents!"
     const val NOT_SETUP = "Phone Alerts are not set up in Settings yet"
     const val BLANK = "Type a message first"
-    const val NO_VOICE = "Voice input not available — please type your message"
 
     val PRESETS = listOf(
         "What time are you coming home?",

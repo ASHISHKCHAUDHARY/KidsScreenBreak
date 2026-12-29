@@ -5,7 +5,7 @@
     android:background="#F20F172A"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="28dp">
+    android:padding="8dp">
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -13,7 +13,7 @@
         android:background="@drawable/card_bg"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="14dp">
 
         <TextView
             android:id="@+id/pinTitle"
@@ -28,11 +28,11 @@
             android:id="@+id/pinDots"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="6dp"
             android:letterSpacing="0.3"
             android:text="○○○○"
             android:textColor="@color/focus"
-            android:textSize="34sp" />
+            android:textSize="28sp" />
 
         <TextView
             android:id="@+id/pinMessage"
@@ -67,9 +67,9 @@
         <Button
             android:id="@+id/keyCancel"
             style="@style/TvButton"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="8dp"
             android:layout_width="wrap_content"
             android:minWidth="220dp"
-            android:text="@string/key_cancel" />
+            android:text="@string/report_back" />
     </LinearLayout>
 </LinearLayout>

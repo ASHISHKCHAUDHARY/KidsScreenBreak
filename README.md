@@ -13,7 +13,8 @@ This project is free and open source. There are no ads.
 - Today's Report lists apps that were actually watched
 - Optional phone alerts and messages through [ntfy](https://ntfy.sh)
 - Parent to TV: a message stays on screen until OK is pressed
-- Kid to parent: Message Parents, including from the lock screen
+- Kid to parent: Message Parents, including from the lock screen. The message box clears after a message is sent
+- After 5 wrong PIN attempts, PIN entry is paused for 5 minutes
 
 Works on Android TV, Google TV, and similar boxes. It does not run on LG webOS or Samsung Tizen.
 
@@ -41,8 +42,8 @@ Device Admin is not supported on every TV. On those sets, Accessibility is used 
 
 Install the ntfy app on the phone. Use the private topic shown in TV Settings.
 
-- Phone to TV: send a normal ntfy message to that topic. The TV shows it until OK.
-- TV to phone: Message Parents sends `Kid Reply`. Emergency sends `URGENT: Kid Reply`.
+- Phone to TV: type in the message field and send it to that topic. The TV shows it until OK. An empty ntfy post arrives as `triggered`, and the TV ignores that.
+- TV to phone: Message Parents sends `Kid Reply`. Emergency sends `URGENT: Kid Reply`. Pick a preset, type a message, or use the microphone on the TV keyboard.
 
 ## Support
 

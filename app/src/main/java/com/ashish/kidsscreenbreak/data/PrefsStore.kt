@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import com.ashish.kidsscreenbreak.core.DailyReport
 import com.ashish.kidsscreenbreak.core.EyeBreakConfig
 import com.ashish.kidsscreenbreak.core.EyeBreakState
+import com.ashish.kidsscreenbreak.core.PinLockout
 import com.ashish.kidsscreenbreak.core.ReportLogic
 import com.ashish.kidsscreenbreak.core.SessionKind
 import com.ashish.kidsscreenbreak.core.SessionLog
@@ -101,6 +102,16 @@ class PrefsStore(context: Context) {
             .commit()
     }
 
+    fun loadPinLockout(): PinLockout =
+        PinLockout(prefs.getInt(KEY_PIN_FAILURES, 0), prefs.getLong(KEY_PIN_LOCKED_UNTIL, 0L))
+
+    fun savePinLockout(lockout: PinLockout) {
+        prefs.edit()
+            .putInt(KEY_PIN_FAILURES, lockout.failures)
+            .putLong(KEY_PIN_LOCKED_UNTIL, lockout.lockedUntilMs)
+            .commit()
+    }
+
     private fun migrateV6Rule() {
         if (prefs.getBoolean(KEY_MIGRATED_V6, false)) return
         val editor = prefs.edit().putBoolean(KEY_MIGRATED_V6, true)
@@ -167,6 +178,8 @@ class PrefsStore(context: Context) {
         private const val KEY_LOCK_SETTINGS = "lockSettings"
         private const val KEY_LOCK_PLAY = "lockPlayStore"
         private const val KEY_PIN = "pin"
+        private const val KEY_PIN_FAILURES = "pinFailures"
+        private const val KEY_PIN_LOCKED_UNTIL = "pinLockedUntilMs"
         private const val KEY_NTFY_ENABLED = "ntfyEnabled"
         private const val KEY_NTFY_TOPIC = "ntfyTopic"
         private const val KEY_NTFY_BREAK_START = "ntfyOnBreakStart"

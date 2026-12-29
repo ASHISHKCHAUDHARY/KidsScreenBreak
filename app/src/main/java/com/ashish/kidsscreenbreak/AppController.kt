@@ -10,6 +10,8 @@ import com.ashish.kidsscreenbreak.core.EyeBreakState
 import com.ashish.kidsscreenbreak.core.HomePinRules
 import com.ashish.kidsscreenbreak.core.KidMessages
 import com.ashish.kidsscreenbreak.core.NtfyAlerts
+import com.ashish.kidsscreenbreak.core.PinLockout
+import com.ashish.kidsscreenbreak.core.PinValidator
 import com.ashish.kidsscreenbreak.core.ReportLogic
 import com.ashish.kidsscreenbreak.core.StepResult
 import com.ashish.kidsscreenbreak.data.PrefsStore
@@ -50,6 +52,7 @@ class AppController private constructor(context: Context) {
     private var imePackages: Set<String> = emptySet()
     private var packagesLoadedAtMs: Long = 0L
     private var started = false
+    private var pinLockout = store.loadPinLockout()
 
     fun addListener(listener: () -> Unit) {
         listeners += listener
@@ -126,9 +129,19 @@ class AppController private constructor(context: Context) {
     }
 
     @Synchronized
+    fun pinLockoutRemainingMs(): Long = pinLockout.remainingMs(now())
+
+    private fun checkPin(pin: String, attempt: () -> StepResult): StepResult? {
+        if (pinLockout.remainingMs(now()) > 0L || !PinValidator.isWellFormed(pin)) return null
+        val result = attempt()
+        pinLockout = if (result.pinAccepted) PinLockout() else pinLockout.afterFailure(now())
+        store.savePinLockout(pinLockout)
+        return result.takeIf { it.pinAccepted }
+    }
+
+    @Synchronized
     fun pauseForToday(pin: String): Boolean {
-        val result = EyeBreakEngine.pauseForToday(state, now(), tz, pin)
-        if (!result.pinAccepted) return false
+        val result = checkPin(pin) { EyeBreakEngine.pauseForToday(state, now(), tz, pin) } ?: return false
         apply(result, sync = true)
         pendingNotice = appContext.getString(
             R.string.notice_paused,
@@ -156,7 +169,11 @@ class AppController private constructor(context: Context) {
     }
 
     private fun unlockAndReset(pin: String, requirePin: Boolean): Boolean {
-        val result = EyeBreakEngine.unlockAndReset(state, now(), tz, pin, requirePin)
+        val result = if (requirePin) {
+            checkPin(pin) { EyeBreakEngine.unlockAndReset(state, now(), tz, pin, true) } ?: return false
+        } else {
+            EyeBreakEngine.unlockAndReset(state, now(), tz, pin, false)
+        }
         if (!result.pinAccepted) return false
         apply(result, sync = true)
         pendingNotice = appContext.getString(R.string.notice_unlocked)
@@ -167,8 +184,7 @@ class AppController private constructor(context: Context) {
 
     @Synchronized
     fun grantParentGrace(pin: String): Boolean {
-        val result = EyeBreakEngine.grantParentGrace(state, now(), pin)
-        if (!result.pinAccepted) return false
+        val result = checkPin(pin) { EyeBreakEngine.grantParentGrace(state, now(), pin) } ?: return false
         apply(result, sync = true)
         return true
     }

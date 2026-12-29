@@ -9,6 +9,7 @@ import android.widget.TextView
 import com.ashish.kidsscreenbreak.AppController
 import com.ashish.kidsscreenbreak.R
 import com.ashish.kidsscreenbreak.core.PinValidator
+import com.ashish.kidsscreenbreak.overlay.OverlayController
 import com.ashish.kidsscreenbreak.service.EyeBreakAccessibilityService
 import com.ashish.kidsscreenbreak.service.MonitorService
 
@@ -69,7 +70,14 @@ class PinActivity : Activity() {
         findViewById<Button>(R.id.keyOk).setOnClickListener { submit() }
     }
 
+    private fun lockoutMs(): Long =
+        if (mode == MODE_NEW_PIN) 0L else AppController.get(this).pinLockoutRemainingMs()
+
     private fun append(digit: Int) {
+        if (lockoutMs() > 0L) {
+            render("")
+            return
+        }
         if (buffer.length >= 4) return
         buffer.append(digit)
         render("")
@@ -91,7 +99,7 @@ class PinActivity : Activity() {
         if (!ok) {
             buffer.setLength(0)
             render(getString(R.string.pin_wrong))
-            if (mode == MODE_GATE) {
+            if (mode == MODE_GATE && lockoutMs() == 0L) {
                 EyeBreakAccessibilityService.goHome()
                 finish()
             }
@@ -138,7 +146,12 @@ class PinActivity : Activity() {
 
     private fun render(msg: String) {
         dots.text = "•".repeat(buffer.length).padEnd(4, '○')
-        message.text = msg
+        val lockout = lockoutMs()
+        message.text = if (lockout > 0L) {
+            getString(R.string.pin_locked, OverlayController.countdownClock(lockout))
+        } else {
+            msg
+        }
     }
 
     private fun titleFor(mode: String): String = when (mode) {

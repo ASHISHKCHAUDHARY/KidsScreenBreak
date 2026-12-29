@@ -30,7 +30,6 @@
     <string name="tile_settings_sub">Limits, PIN &amp; test tools • PIN</string>
     <string name="tile_message_parents">Message Parents</string>
     <string name="tile_message_parents_sub">Send a quick message to parents</string>
-    <string name="message_speak">Speak Message (Mic)</string>
     <string name="message_type_hint">Type a message</string>
     <string name="message_send">Send Message</string>
     <string name="notice_kids_started">Kids Mode ON — timers active</string>
@@ -74,11 +73,11 @@
     <string name="pin_unlock">Enter PIN to unlock and reset the timer</string>
     <string name="pin_gate">Parent PIN required</string>
     <string name="pin_wrong">Wrong PIN</string>
+    <string name="pin_locked">Too many attempts. Try again in %1$s</string>
     <string name="pin_changed">PIN updated</string>
     <string name="pin_mismatch">PINs did not match</string>
     <string name="key_clear">Clear</string>
     <string name="key_ok">OK</string>
-    <string name="key_cancel">Cancel</string>
     <string name="settings_title">Settings</string>
     <string name="settings_hint">Left / Right changes a value. Center toggles or confirms.</string>
     <string name="set_limit">Watch Limit: %1$d min</string>

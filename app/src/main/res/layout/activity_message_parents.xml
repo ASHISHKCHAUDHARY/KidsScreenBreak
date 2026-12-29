@@ -14,6 +14,7 @@
 
         <Button
             android:id="@+id/btnMessageBack"
+            android:nextFocusDown="@id/preset0"
             style="@style/TvButton"
             android:layout_width="wrap_content"
             android:layout_marginTop="0dp"
@@ -51,6 +52,8 @@
 
         <Button
             android:id="@+id/preset0"
+            android:nextFocusUp="@id/btnMessageBack"
+            android:nextFocusDown="@id/customMessage"
             style="@style/TvButton"
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -60,6 +63,8 @@
 
         <Button
             android:id="@+id/preset1"
+            android:nextFocusUp="@id/btnMessageBack"
+            android:nextFocusDown="@id/customMessage"
             style="@style/TvButton"
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -69,6 +74,8 @@
 
         <Button
             android:id="@+id/preset2"
+            android:nextFocusUp="@id/btnMessageBack"
+            android:nextFocusDown="@id/customMessage"
             style="@style/TvButton"
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -78,6 +85,8 @@
 
         <Button
             android:id="@+id/preset3"
+            android:nextFocusUp="@id/btnMessageBack"
+            android:nextFocusDown="@id/customMessage"
             style="@style/TvButton"
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -87,6 +96,8 @@
 
         <Button
             android:id="@+id/preset4"
+            android:nextFocusUp="@id/btnMessageBack"
+            android:nextFocusDown="@id/btnSendCustom"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -106,22 +117,13 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/btnSpeak"
-            style="@style/TvButton"
-            android:layout_width="wrap_content"
-            android:layout_marginTop="0dp"
-            android:layout_marginEnd="12dp"
-            android:minWidth="240dp"
-            android:text="@string/message_speak" />
-
         <EditText
             android:id="@+id/customMessage"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="12dp"
             android:layout_weight="1"
-            android:background="@drawable/card_bg"
+            android:background="@drawable/btn_tv"
             android:focusable="true"
             android:focusableInTouchMode="true"
             android:hint="@string/message_type_hint"
@@ -136,6 +138,8 @@
 
         <Button
             android:id="@+id/btnSendCustom"
+            android:nextFocusUp="@id/preset4"
+            android:nextFocusLeft="@id/customMessage"
             style="@style/TvButton"
             android:layout_width="wrap_content"
             android:layout_marginTop="0dp"

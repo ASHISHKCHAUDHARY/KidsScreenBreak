@@ -12,6 +12,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
 import com.ashish.kidsscreenbreak.AppController
@@ -78,7 +79,8 @@ class OverlayController(context: Context) {
         runOnMain {
             removeView(lockView)
             lockView = null
-            hidePinNow()
+            // Called every tick while unlocked, so keep the Settings gate PIN open.
+            if (pinMode != PinActivity.MODE_GATE) hidePinNow()
             LockActivity.finishIfShowing()
         }
     }
@@ -118,7 +120,16 @@ class OverlayController(context: Context) {
             }
             if (pinView != null) return@runOnMain
             pinBuffer = StringBuilder()
-            val view = inflater.inflate(R.layout.overlay_pin, null)
+            val view = object : FrameLayout(appContext) {
+                override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+                    if (event.keyCode == KeyEvent.KEYCODE_BACK) {
+                        if (event.action == KeyEvent.ACTION_DOWN) cancelPin()
+                        return true
+                    }
+                    return super.dispatchKeyEvent(event)
+                }
+            }
+            inflater.inflate(R.layout.overlay_pin, view, true)
             bindPinPad(view)
             if (addOverlay(view, pinParams())) {
                 pinView = view
@@ -219,10 +230,6 @@ class OverlayController(context: Context) {
                     if (pinBuffer.length == 4) submitPin(view)
                     false
                 }
-                KeyEvent.KEYCODE_BACK -> {
-                    cancelPin()
-                    true
-                }
                 else -> false
             }
         }
@@ -230,6 +237,10 @@ class OverlayController(context: Context) {
     }
 
     private fun appendDigit(view: View, digit: Int) {
+        if (controller.pinLockoutRemainingMs() > 0L) {
+            renderPin(view, "")
+            return
+        }
         if (pinBuffer.length >= 4) return
         pinBuffer.append(digit)
         renderPin(view, "")
@@ -239,7 +250,12 @@ class OverlayController(context: Context) {
     private fun renderPin(view: View, message: String) {
         val dots = "•".repeat(pinBuffer.length).padEnd(4, '○')
         view.findViewById<TextView>(R.id.pinDots).text = dots
-        view.findViewById<TextView>(R.id.pinMessage).text = message
+        val lockout = controller.pinLockoutRemainingMs()
+        view.findViewById<TextView>(R.id.pinMessage).text = if (lockout > 0L) {
+            appContext.getString(R.string.pin_locked, countdownClock(lockout))
+        } else {
+            message
+        }
     }
 
     private fun submitPin(view: View) {
@@ -254,7 +270,7 @@ class OverlayController(context: Context) {
         } else {
             pinBuffer = StringBuilder()
             renderPin(view, appContext.getString(R.string.pin_wrong))
-            if (pinMode == PinActivity.MODE_GATE) {
+            if (pinMode == PinActivity.MODE_GATE && controller.pinLockoutRemainingMs() == 0L) {
                 hidePinNow()
                 com.ashish.kidsscreenbreak.service.EyeBreakAccessibilityService.goHome()
             }

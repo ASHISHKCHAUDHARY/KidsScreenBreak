@@ -44,6 +44,15 @@ class RemoteInboxTest {
     }
 
     @Test
+    fun hidesNtfyTriggeredPlaceholder() {
+        val session = RemoteInboxSession()
+        assertNull(session.consider("""{"id":"t1","event":"message","message":"triggered"}"""))
+        val titled = session.consider("""{"id":"t2","event":"message","title":"Dinner","message":"triggered"}""")
+        assertEquals(RemoteInbox.DEFAULT_TITLE, titled?.title)
+        assertEquals("Dinner", titled?.body)
+    }
+
+    @Test
     fun deduplicatesMessageIdsAcrossReconnects() {
         val session = RemoteInboxSession(seenIds = listOf("old1"))
         assertNull(

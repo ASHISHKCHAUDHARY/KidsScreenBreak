@@ -20,6 +20,7 @@ object RemoteInbox {
     const val OUT_TAG = "kidsscreenbreak_out"
     const val DEFAULT_TITLE = "Message from Parents"
     const val SEEN_CAP = 64
+    const val EMPTY_NTFY_BODY = "triggered"
 
     fun parseLine(line: String): ParsedNtfy? {
         val fields = MiniJson.topLevel(line) ?: return null
@@ -69,7 +70,13 @@ class RemoteInboxSession(
         RemoteInbox.remember(seen, parsed.id)
         if (duplicate) return null
         if (parsed.tags.any { it == RemoteInbox.OUT_TAG }) return null
-        val body = parsed.message.trim()
+        var title = parsed.title.trim()
+        var body = parsed.message.trim()
+        if (body.equals(RemoteInbox.EMPTY_NTFY_BODY, ignoreCase = true)) {
+            // ntfy fills an empty post with "triggered"; keep a title-only message.
+            body = title
+            title = ""
+        }
         if (body.isEmpty()) return null
         val startedAt = freshConnectStartedAtMs
         if (startedAt != null && parsed.timeSec > 0L) {
@@ -78,7 +85,7 @@ class RemoteInboxSession(
         }
         return RemoteTvMessage(
             id = parsed.id,
-            title = RemoteInbox.displayTitle(parsed.title),
+            title = RemoteInbox.displayTitle(title),
             body = body,
             sentAtMs = if (parsed.timeSec > 0L) parsed.timeSec * 1000L else 0L,
         )
